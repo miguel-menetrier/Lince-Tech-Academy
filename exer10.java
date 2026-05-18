@@ -49,31 +49,54 @@ public class exer10 {
 
         }
 
-        Collections.sort(numerosArray);
+
+
+        //Bubble sort para organizar a array
+        int n = numerosArray.size();
+        boolean troca;
+        for (int i = 0; i < n - 1; i++) {
+            troca = false;
+            for (int j = 0; j < n - 1 - i; j++) {
+                if (numerosArray.get(j) > numerosArray.get(j + 1)) {
+                    Double temp = numerosArray.get(j);
+                    numerosArray.set(j, numerosArray.get(j + 1));
+                    numerosArray.set(j + 1, temp);
+                    troca = true;
+                }
+            }
+            if (!troca) break;
+        }
+
+        //Collections.sort(numerosArray);
 
         menor = numerosArray.getFirst();
         maior = numerosArray.getLast();
 
+        //Imprime os resultados
         System.out.println("Maior número: " + maior);
         System.out.println("Menor número: " + menor);
         System.out.println("Soma dos número: " + soma);
         System.out.println("Soma dos pares: " + somaPares);
         System.out.println("Soma dos ímpares: " + somaImpares);
 
+        //Imprime em ordem crescente
         System.out.println("Números em ordem cresente: ");
         for (double numero : numerosArray) {
 
             System.out.print(numero + " ");
         }
 
-        numerosArray.sort(Collections.reverseOrder());
+        //numerosArray.sort(Collections.reverseOrder());
 
-
+        //Imprime a array ao contrario para ordem decresente
         System.out.println("\nNúmeros em ordem decresente: ");
-        for (double numero : numerosArray) {
+        for (int i = numerosArray.size() -1; i >= 0; i--) {
 
-            System.out.print(numero + " ");
+            System.out.print(numerosArray.get(i) + " ");
+
         }
+
+
 
 
     }

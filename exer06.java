@@ -23,8 +23,37 @@ public class exer06 {
         System.out.println("Informe o valor do outro cateto:");
         catetoB = sc.nextDouble();
 
-        //Calcula a hipotenusa - raiz da soma dos catetos ao quadrado
-        hipotenusa = Math.sqrt((catetoA * catetoA) + (catetoB * catetoB));
+        double somaCatetos = (catetoA * catetoA) + (catetoB * catetoB);
+
+        //Define estimativa incial
+        double estimativa = somaCatetos / 2;
+
+        //Define a precisao do resultado
+        double precisao = 0.0000000001;
+
+        //Calcula a difrenca entre estimativa e soma dos catetos
+        double diferenca = (estimativa * estimativa) - somaCatetos;
+
+        //Transforma em um valor positivo se necessario
+        if (diferenca < 0) {
+            diferenca = diferenca * -1;
+        }
+
+        //Calcula a raiz utilizando o metodo babilonico
+        while (diferenca > precisao) {
+
+            estimativa = (estimativa + (somaCatetos / estimativa)) / 2.0;
+
+            diferenca = (estimativa * estimativa) - somaCatetos;
+
+            if (diferenca < 0) {
+                diferenca = diferenca * -1;
+            }
+        }
+
+        //Define a hipotenusa - raiz da soma dos catetos
+        hipotenusa = estimativa;
+
 
         //Imprime o resultado
         System.out.println("A hipotenusa é: " + hipotenusa);
